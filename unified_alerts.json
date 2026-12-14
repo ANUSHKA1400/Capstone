@@ -1,0 +1,219 @@
+{
+  "execution_timestamp": "2026-12-15T01:26:52.323283",
+  "host_alerts": [
+    {
+      "alert_id": "CS-ALERT-0001",
+      "timestamp": "Dec 14 01:02:05",
+      "source_module": "Module 1: Host Telemetry",
+      "event_type": "PRIVILEGE_ESCALATION_ATTEMPT",
+      "severity": "HIGH",
+      "user": "anushka",
+      "target_user": "root",
+      "command": "/bin/bash",
+      "description": "Suspicious privilege escalation detected: user 'anushka' spawned root shell via sudo (/bin/bash)"
+    },
+    {
+      "alert_id": "CS-ALERT-0002",
+      "timestamp": "Dec 14 01:01:22",
+      "source_module": "Module 1: Host Telemetry",
+      "event_type": "SSH_BRUTE_FORCE_ATTACK",
+      "severity": "CRITICAL",
+      "source_ip": "192.168.1.105",
+      "attempt_count": 6,
+      "target_accounts": [
+        "admin",
+        "anushka",
+        "root"
+      ],
+      "description": "Detected SSH Brute-Force attack exceeding threshold (6 failed logins from IP 192.168.1.105)"
+    }
+  ],
+  "network_alerts": [
+    {
+      "alert_id": "CS-ALERT-0001",
+      "source_module": "Module 2: Network Forensics",
+      "event_type": "CLEARTEXT_CREDENTIAL_LEAK",
+      "severity": "HIGH",
+      "source_ip": "192.168.1.150",
+      "destination_ip": "10.0.0.1",
+      "target_port": 80,
+      "soar_mitigation": {
+        "linux_iptables": "sudo iptables -A INPUT -s 192.168.1.150 -j DROP",
+        "windows_netsh": "netsh advfirewall firewall add rule name=\"Block 192.168.1.150\" dir=in action=block remoteip=192.168.1.150"
+      },
+      "description": "Cleartext HTTP login credentials detected in packet stream from 192.168.1.150 to 10.0.0.1:80"
+    },
+    {
+      "alert_id": "CS-ALERT-0002",
+      "source_module": "Module 2: Network Forensics",
+      "event_type": "PORT_SCAN_ANOMALY",
+      "severity": "MEDIUM",
+      "source_ip": "192.168.1.200",
+      "ports_probed_count": 20,
+      "soar_mitigation": {
+        "linux_iptables": "sudo iptables -A INPUT -s 192.168.1.200 -j DROP",
+        "windows_netsh": "netsh advfirewall firewall add rule name=\"Block 192.168.1.200\" dir=in action=block remoteip=192.168.1.200"
+      },
+      "description": "Port scan detected: IP 192.168.1.200 probed 20 unique target ports"
+    },
+    {
+      "alert_id": "CS-ALERT-0003",
+      "source_module": "Module 2: Network Forensics",
+      "event_type": "TCP_SYN_FLOOD_ATTACK",
+      "severity": "CRITICAL",
+      "source_ip": "192.168.1.200",
+      "syn_packet_count": 20,
+      "soar_mitigation": {
+        "linux_iptables": "sudo iptables -A INPUT -s 192.168.1.200 -j DROP",
+        "windows_netsh": "netsh advfirewall firewall add rule name=\"Block 192.168.1.200\" dir=in action=block remoteip=192.168.1.200"
+      },
+      "description": "TCP SYN Flood attack detected: IP 192.168.1.200 sent 20 unacknowledged SYN packets"
+    },
+    {
+      "alert_id": "CS-ALERT-0004",
+      "source_module": "Module 2: Network Forensics",
+      "event_type": "TCP_SYN_FLOOD_ATTACK",
+      "severity": "CRITICAL",
+      "source_ip": "192.168.1.105",
+      "syn_packet_count": 15,
+      "soar_mitigation": {
+        "linux_iptables": "sudo iptables -A INPUT -s 192.168.1.105 -j DROP",
+        "windows_netsh": "netsh advfirewall firewall add rule name=\"Block 192.168.1.105\" dir=in action=block remoteip=192.168.1.105"
+      },
+      "description": "TCP SYN Flood attack detected: IP 192.168.1.105 sent 15 unacknowledged SYN packets"
+    }
+  ],
+  "vulnerability_scan": [
+    {
+      "vulnerability_id": "VAPT-2026-001",
+      "source_module": "Module 3: VAPT Scanner",
+      "title": "Unauthenticated SQL Injection in /api/login Endpoint",
+      "category": "A03:2021-Injection",
+      "target_url": "http://target-app.internal/api/login",
+      "cvss_score": 9.8,
+      "severity": "CRITICAL",
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "remediation": "Use parameterized queries / prepared statements for database queries."
+    },
+    {
+      "vulnerability_id": "VAPT-2026-002",
+      "source_module": "Module 3: VAPT Scanner",
+      "title": "IDOR in User Shopping Cart Access (/rest/basket/{id})",
+      "category": "A01:2021-Broken Access Control",
+      "target_url": "http://target-app.internal/rest/basket/12",
+      "cvss_score": 7.1,
+      "severity": "HIGH",
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N",
+      "remediation": "Implement server-side session authorization checks prior to fetching object IDs."
+    },
+    {
+      "vulnerability_id": "VAPT-2026-003",
+      "source_module": "Module 3: VAPT Scanner",
+      "title": "Reflected DOM XSS via Search Query Parameter",
+      "category": "A03:2021-Injection",
+      "target_url": "http://target-app.internal/#/search?q=<script>alert(1)</script>",
+      "cvss_score": 6.0,
+      "severity": "MEDIUM",
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N",
+      "remediation": "Context-encode untrusted inputs and enforce strict Content Security Policy (CSP)."
+    },
+    {
+      "vulnerability_id": "VAPT-2026-004",
+      "source_module": "Module 3: VAPT Scanner",
+      "title": "Missing Content-Security-Policy and HSTS Response Headers",
+      "category": "A05:2021-Security Misconfiguration",
+      "target_url": "http://target-app.internal/",
+      "cvss_score": 5.3,
+      "severity": "MEDIUM",
+      "vector_string": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+      "remediation": "Inject HTTP response headers: Content-Security-Policy, Strict-Transport-Security, X-Frame-Options."
+    }
+  ],
+  "incident_response_playbook": {
+    "incident_id": "IR-2026-INCIDENT-001",
+    "playbook_framework": "NIST SP 800-61r2",
+    "target_host": "10.0.0.1",
+    "attacker_ip": "192.168.1.105",
+    "phases": [
+      {
+        "phase": "1. PREPARATION",
+        "status": "COMPLETED",
+        "details": "Active baseline telemetry, binary PCAP sniffer, and host audit logging enabled."
+      },
+      {
+        "phase": "2. DETECTION & ANALYSIS",
+        "status": "COMPLETED",
+        "correlated_attack_chain": [
+          {
+            "step": 1,
+            "module": "Module 3: VAPT Scanner",
+            "finding": "Unauthenticated SQL Injection in /api/login Endpoint (VAPT-2026-001) - CVSS 9.8 CRITICAL"
+          },
+          {
+            "step": 2,
+            "module": "Module 3: VAPT Scanner",
+            "finding": "IDOR in User Shopping Cart Access (/rest/basket/{id}) (VAPT-2026-002) - CVSS 7.1 HIGH"
+          },
+          {
+            "step": 3,
+            "module": "Module 2: Network Forensics",
+            "finding": "CLEARTEXT_CREDENTIAL_LEAK from IP 192.168.1.150 (Cleartext HTTP login credentials detected in packet stream from 192.168.1.150 to 10.0.0.1:80)"
+          },
+          {
+            "step": 4,
+            "module": "Module 2: Network Forensics",
+            "finding": "TCP_SYN_FLOOD_ATTACK from IP 192.168.1.200 (TCP SYN Flood attack detected: IP 192.168.1.200 sent 20 unacknowledged SYN packets)"
+          },
+          {
+            "step": 5,
+            "module": "Module 2: Network Forensics",
+            "finding": "TCP_SYN_FLOOD_ATTACK from IP 192.168.1.105 (TCP SYN Flood attack detected: IP 192.168.1.105 sent 15 unacknowledged SYN packets)"
+          },
+          {
+            "step": 6,
+            "module": "Module 1: Host Telemetry",
+            "finding": "PRIVILEGE_ESCALATION_ATTEMPT - Suspicious privilege escalation detected: user 'anushka' spawned root shell via sudo (/bin/bash)"
+          },
+          {
+            "step": 7,
+            "module": "Module 1: Host Telemetry",
+            "finding": "SSH_BRUTE_FORCE_ATTACK - Detected SSH Brute-Force attack exceeding threshold (6 failed logins from IP 192.168.1.105)"
+          }
+        ]
+      },
+      {
+        "phase": "3. CONTAINMENT",
+        "status": "EXECUTED",
+        "containment_actions": [
+          {
+            "action": "DYNAMIC_FIREWALL_BLOCK",
+            "linux_command": "sudo iptables -A INPUT -s 192.168.1.105 -j DROP",
+            "windows_command": "netsh advfirewall firewall add rule name=\"Block 192.168.1.105\" dir=in action=block remoteip=192.168.1.105",
+            "execution_status": "ACTIVE_DROP_RULE_ENGAGED"
+          },
+          {
+            "action": "SESSION_TERMINATION",
+            "command": "pkill -u anushka -9",
+            "execution_status": "SUSPICIOUS_SUDO_SESSION_KILLED"
+          }
+        ]
+      },
+      {
+        "phase": "4. ERADICATION & RECOVERY",
+        "status": "RECOMMENDED",
+        "remediation_steps": [
+          "1. Patch SQL Injection flaw in /api/login using prepared statements.",
+          "2. Invalidate compromised SSH keys for user 'anushka' and enforce mandatory multi-factor authentication.",
+          "3. Revoke active sudo privileges for non-admin accounts until forensic audit completes.",
+          "4. Verify network integrity and remove IP block rule after host remediation."
+        ]
+      },
+      {
+        "phase": "5. POST-INCIDENT ACTIVITY",
+        "status": "COMPLETED",
+        "super_timeline_events_count": 7,
+        "timeline_export_path": "super_timeline.json"
+      }
+    ]
+  }
+}

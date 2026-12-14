@@ -1,0 +1,9 @@
+Dec 14 01:00:01 server sshd[1234]: Accepted password for anushka from 192.168.1.50 port 52110 ssh2
+Dec 14 01:01:12 server sshd[1235]: Failed password for invalid user admin from 192.168.1.105 port 41200 ssh2
+Dec 14 01:01:14 server sshd[1236]: Failed password for invalid user admin from 192.168.1.105 port 41202 ssh2
+Dec 14 01:01:16 server sshd[1237]: Failed password for root from 192.168.1.105 port 41204 ssh2
+Dec 14 01:01:18 server sshd[1238]: Failed password for root from 192.168.1.105 port 41206 ssh2
+Dec 14 01:01:20 server sshd[1239]: Failed password for anushka from 192.168.1.105 port 41208 ssh2
+Dec 14 01:01:22 server sshd[1240]: Failed password for anushka from 192.168.1.105 port 41210 ssh2
+Dec 14 01:02:05 server sudo:  anushka : TTY=pts/0 ; PWD=/home/anushka ; USER=root ; COMMAND=/bin/bash
+Dec 14 01:03:00 server sshd[1241]: Accepted password for dev_user from 192.168.1.60 port 52120 ssh2

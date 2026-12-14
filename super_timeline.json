@@ -1,0 +1,37 @@
+[
+  {
+    "step": 1,
+    "module": "Module 3: VAPT Scanner",
+    "finding": "Unauthenticated SQL Injection in /api/login Endpoint (VAPT-2026-001) - CVSS 9.8 CRITICAL"
+  },
+  {
+    "step": 2,
+    "module": "Module 3: VAPT Scanner",
+    "finding": "IDOR in User Shopping Cart Access (/rest/basket/{id}) (VAPT-2026-002) - CVSS 7.1 HIGH"
+  },
+  {
+    "step": 3,
+    "module": "Module 2: Network Forensics",
+    "finding": "CLEARTEXT_CREDENTIAL_LEAK from IP 192.168.1.150 (Cleartext HTTP login credentials detected in packet stream from 192.168.1.150 to 10.0.0.1:80)"
+  },
+  {
+    "step": 4,
+    "module": "Module 2: Network Forensics",
+    "finding": "TCP_SYN_FLOOD_ATTACK from IP 192.168.1.200 (TCP SYN Flood attack detected: IP 192.168.1.200 sent 20 unacknowledged SYN packets)"
+  },
+  {
+    "step": 5,
+    "module": "Module 2: Network Forensics",
+    "finding": "TCP_SYN_FLOOD_ATTACK from IP 192.168.1.105 (TCP SYN Flood attack detected: IP 192.168.1.105 sent 15 unacknowledged SYN packets)"
+  },
+  {
+    "step": 6,
+    "module": "Module 1: Host Telemetry",
+    "finding": "PRIVILEGE_ESCALATION_ATTEMPT - Suspicious privilege escalation detected: user 'anushka' spawned root shell via sudo (/bin/bash)"
+  },
+  {
+    "step": 7,
+    "module": "Module 1: Host Telemetry",
+    "finding": "SSH_BRUTE_FORCE_ATTACK - Detected SSH Brute-Force attack exceeding threshold (6 failed logins from IP 192.168.1.105)"
+  }
+]
